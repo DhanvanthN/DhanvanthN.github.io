@@ -38,7 +38,7 @@ export default function Navbar({ activeId, theme, onToggleTheme }) {
       <div className="container navbar__inner">
         <a
           href="#hero"
-          className="navbar__brand"
+          className="navbar__brand type-lucida"
           onClick={(e) => {
             e.preventDefault();
             handleNav('hero');

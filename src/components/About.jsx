@@ -16,21 +16,13 @@ export default function About() {
           <div className="about__grid">
             <div className="about__body">
               <p>
-                I&apos;m N. Dhanvanth, a Computer Science and Engineering student at
-                Chennai Institute of Technology.
+                I&apos;m a Computer Science and Engineering student at Chennai Institute
+                of Technology, interested in software development, artificial intelligence
+                and building systems that solve practical problems.
               </p>
               <p>
-                I enjoy exploring how software works beneath the surface, experimenting
-                with different technologies, and finding solutions to problems that
-                aren&apos;t always straightforward.
-              </p>
-              <p>
-                My interests span software development, artificial intelligence, backend
-                systems, and building applications that are genuinely useful.
-              </p>
-              <p>
-                I&apos;m continuously learning, building projects, and developing the
-                engineering fundamentals needed to create better software.
+                I enjoy experimenting with technologies, understanding how systems work,
+                and exploring better ways to approach engineering problems.
               </p>
             </div>
 

@@ -8,7 +8,7 @@ export default function Experience() {
     <section id="experience" className="section" aria-labelledby="experience-heading">
       <div className="container">
         <div ref={revealRef} className="reveal">
-          <p className="section-label">03 / Experience</p>
+          <p className="section-label">02 / Experience</p>
           <h2 id="experience-heading" className="section-heading">
             Where I&apos;ve learned by building.
           </h2>

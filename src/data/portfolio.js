@@ -1,9 +1,9 @@
 export const site = {
   name: 'N. Dhanvanth',
-  brand: 'N. DHANVANTH',
+  brand: 'N DHANVANTH',
   title: 'N. Dhanvanth — Software Developer & CS Student',
   description:
-    'Personal portfolio of N. Dhanvanth, Computer Science student at Chennai Institute of Technology. Software development, AI, and thoughtful engineering.',
+    'Personal portfolio of N. Dhanvanth, Computer Science and Engineering student at Chennai Institute of Technology. Software development, AI, and practical systems.',
   url: 'https://dhanvanthn.github.io',
   resumePath: '/resume.pdf',
   location: 'Chennai, India',
@@ -26,33 +26,39 @@ export const navLinks = [
 export const aboutDetails = [
   { label: 'Location', value: 'Chennai, India' },
   { label: 'Degree', value: 'B.E. Computer Science and Engineering' },
-  { label: 'Graduation', value: 'Expected 2028' },
-  { label: 'Focus', value: 'Software engineering & AI' },
+  { label: 'Graduation', value: '2024 – 2028' },
+  { label: 'Focus', value: 'Software development & AI' },
+];
+
+export const technicalInterests = [
+  'Software development',
+  'Artificial intelligence',
+  'Machine learning',
+  'Natural language processing',
+  'Full-stack development',
 ];
 
 export const skillGroups = [
   {
-    title: 'Programming',
-    items: ['Python', 'Java'],
+    title: 'Languages',
+    items: ['Python', 'Java', 'JavaScript'],
   },
   {
     title: 'Frontend',
-    items: ['React.js', 'HTML5', 'CSS3', 'JavaScript'],
+    items: ['React', 'HTML', 'CSS', 'TypeScript'],
   },
   {
-    title: 'Backend & Database',
-    items: ['FastAPI', 'MySQL'],
+    title: 'Backend & Data',
+    items: ['FastAPI', 'Flask', 'MySQL', 'PostgreSQL'],
   },
   {
-    title: 'AI & Machine Learning',
-    note: 'Technologies explored in projects',
+    title: 'AI & ML',
+    note: 'Technologies used in projects',
     items: [
-      'Rasa',
-      'Flair',
       'PyTorch',
       'PyTorch Geometric',
-      'Graph Neural Networks',
-      'Neuro-Symbolic AI',
+      'Rasa',
+      'Flair',
     ],
   },
 ];
@@ -78,65 +84,85 @@ export const projects = [
     id: 'cognisentinel',
     index: '01',
     title: 'CogniSentinel',
-    fullTitle:
-      'CogniSentinel: A Personalized Mental Health Support Chatbot Powered by Rasa NLP and Flair',
     tagline:
-      'A conversational mental health support chatbot exploring personalized interactions through natural language processing.',
-    problem:
-      'Explores how NLP-driven dialogue can offer structured, supportive conversations around mental health topics—without replacing professional care.',
-    built:
+      'Personalized mental health support chatbot exploring NLP-driven, supportive dialogue (not a substitute for professional care).',
+    technologies: ['React', 'Python', 'Rasa', 'Flair'],
+    focus:
+      'Explores how NLP-driven dialogue can structure supportive conversations around mental health topics, without replacing professional care.',
+    delivered:
       'A React chat interface connected to a Rasa NLP backend, with Flair used in the language-processing pipeline.',
-    stack: {
-      frontend: ['React.js', 'CSS'],
-      backend: ['Rasa', 'Python', 'Rasa SDK', 'Flair'],
-      communication: ['Socket.IO / WebSocket between Rasa and the frontend'],
-    },
     architecture: [
       'User',
       'React Frontend',
-      'WebSocket Communication',
+      'WebSocket',
       'Rasa NLP Engine',
       'Flair Processing',
     ],
-    repoUrl: null,
-    demoUrl: null,
-    layout: 'split',
+    repoUrl: 'https://github.com/DhanvanthN/CogniSentinel',
   },
   {
     id: 'voidspam',
     index: '02',
     title: 'VoidSpam',
-    fullTitle:
-      'VoidSpam: A Neuro-Symbolic Spam Detection System Using Graph Neural Networks and Symbolic AI',
     tagline:
-      'An intelligent spam detection project combining graph-based learning with rule-based reasoning to explore more structured email classification.',
-    problem:
-      'Investigates whether combining graph neural networks with symbolic rules can improve interpretability and structure in spam classification.',
-    built:
-      'An HTML/JS frontend talks to a Flask API that orchestrates feature extraction, graph construction, and hybrid classification.',
-    stack: {
-      frontend: ['HTML5', 'CSS3', 'JavaScript'],
-      backend: ['Python', 'Flask'],
-      ai: [
-        'PyTorch',
-        'PyTorch Geometric',
-        'Heterogeneous Graph Transformer (HGT)',
-        'Neuro-Symbolic AI',
-        'Graph Neural Networks',
-      ],
-      communication: ['REST API between Flask and frontend'],
-    },
+      'Neuro-symbolic email spam detection combining graph-based learning with rule-based reasoning.',
+    technologies: ['Python', 'Flask', 'PyTorch', 'PyTorch Geometric'],
+    focus:
+      'Investigates whether graph neural networks combined with symbolic rules can add structure and interpretability to spam classification.',
+    delivered:
+      'A web frontend and Flask API that orchestrate feature extraction, graph construction, and hybrid classification.',
     architecture: [
       'Email Input',
       'Feature Extraction',
       'Graph Representation',
-      'Heterogeneous Graph Transformer',
+      'Graph Neural Network',
       'Symbolic Rules',
       'Spam Classification',
     ],
-    repoUrl: null,
-    demoUrl: null,
-    layout: 'flow',
+    repoUrl: 'https://github.com/DhanvanthN/Voidspam',
+  },
+  {
+    id: 'pulsetrace',
+    index: '03',
+    title: 'PulseTrace',
+    tagline:
+      'Full-stack observability and incident investigation — from log ingestion through anomaly detection, correlation and evidence-based root cause analysis.',
+    technologies: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+    focus:
+      'Explores how log pipelines, detection and correlation can support clearer incident investigation in a single application.',
+    delivered:
+      'A React and TypeScript frontend with a FastAPI backend and PostgreSQL storage for ingesting logs and tracing incidents.',
+    architecture: [
+      'Log Ingestion',
+      'Storage (PostgreSQL)',
+      'Anomaly Detection',
+      'Event Correlation',
+      'Root Cause View',
+      'React Dashboard',
+    ],
+    repoUrl: 'https://github.com/DhanvanthN/PulseTrace',
+  },
+  {
+    id: 'salvus',
+    index: '04',
+    title: 'Salvus',
+    tagline:
+      'ESP32-based multi-zone laser intrusion detection with SMS alerts, RTC timestamps and MicroSD event logging.',
+    technologies: ['ESP32', 'Arduino', 'C++', 'GSM'],
+    focus:
+      'Hardware-focused perimeter monitoring with multiple laser zones and practical alerting for small-scale security setups.',
+    delivered:
+      'Firmware on ESP32 that monitors laser zones, logs events to MicroSD with RTC timestamps, and sends SMS alerts through GSM.',
+    architecture: [
+      'Laser Zones',
+      'ESP32 Controller',
+      'Intrusion Logic',
+      'MicroSD Logger',
+      'RTC Timestamps',
+      'GSM SMS Alerts',
+    ],
+    repoUrl:
+      'https://github.com/DhanvanthN/Salvus-Multi-Zone-Laser-Security-System',
   },
 ];
 

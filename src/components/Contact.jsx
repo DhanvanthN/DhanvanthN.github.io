@@ -22,8 +22,13 @@ export default function Contact() {
     { label: 'GitHub', value: 'DhanvanthN', href: site.social.github },
     {
       label: 'LinkedIn',
-      value: 'dhanvanth-n',
+      value: 'dhanvanth-n-085214310',
       href: site.social.linkedin,
+    },
+    {
+      label: 'Portfolio',
+      value: 'dhanvanthn.github.io',
+      href: site.url,
     },
   ];
 

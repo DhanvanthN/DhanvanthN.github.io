@@ -35,9 +35,9 @@ export default function App() {
         <main id="main">
           <Hero />
           <About />
-          <Skills />
           <Experience />
           <Projects />
+          <Skills />
           <Achievements />
           <Certifications />
           <Education />

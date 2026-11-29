@@ -1,97 +1,68 @@
 import { projects } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 
-function ArchitectureFlow({ steps, horizontal = false }) {
-  if (horizontal) {
-    return (
-      <ol className="arch-flow arch-flow--horizontal" aria-label="System architecture flow">
-        {steps.map((step, i) => (
-          <li key={step} className="arch-flow__step-wrap" style={{ display: 'contents' }}>
-            <span className="arch-flow__step">{step}</span>
-            {i < steps.length - 1 ? (
-              <span className="arch-flow__arrow" aria-hidden="true">
-                →
-              </span>
-            ) : null}
+function ArchitectureDiagram({ steps }) {
+  return (
+    <div className="project__arch" role="region" aria-label="Architecture overview">
+      <ol className="project__arch-list">
+        {steps.map((step) => (
+          <li key={step}>
+            <span className="project__arch-step">{step}</span>
           </li>
         ))}
       </ol>
-    );
-  }
-
-  return (
-    <ol className="arch-flow" aria-label="System architecture flow">
-      {steps.map((step) => (
-        <li key={step} className="arch-flow__step">
-          {step}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-const STACK_LABELS = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  communication: 'Communication',
-  ai: 'AI',
-};
-
-const stackLabel = (key) =>
-  STACK_LABELS[key] ??
-  key.charAt(0).toUpperCase() + key.slice(1);
-
-function StackRows({ stack }) {
-  return (
-    <div className="project__stacks">
-      {Object.entries(stack).map(([key, values]) => (
-        <div key={key} className="project__stack-row">
-          <span className="project__stack-label">{stackLabel(key)}</span>
-          <span className="project__stack-tags">
-            {values.join(' · ')}
-          </span>
-        </div>
-      ))}
     </div>
   );
 }
 
-function ProjectCard({ project }) {
-  const isFlow = project.layout === 'flow';
-  const allStack = { ...project.stack };
+function ProjectEntry({ project }) {
+  const techLine = project.technologies.join(' · ');
 
   return (
     <article
-      className={`project project--${project.layout}`}
+      className="project-entry"
       aria-labelledby={`project-${project.id}-title`}
     >
-      <div className="project__content">
-        <p className="project__index">Project {project.index}</p>
-        <h3 id={`project-${project.id}-title`} className="project__title">
-          {project.title}
-        </h3>
-        <p className="project__full-title">{project.fullTitle}</p>
-        <p className="project__tagline">{project.tagline}</p>
-
-        <div className="project__block">
-          <h4>Problem</h4>
-          <p>{project.problem}</p>
+      <header className="project-entry__header">
+        <div className="project-entry__title-row">
+          <span className="project-entry__index">{project.index}</span>
+          <h3 id={`project-${project.id}-title`} className="project-entry__title">
+            {project.title}
+          </h3>
         </div>
-        <div className="project__block">
-          <h4>What was built</h4>
-          <p>{project.built}</p>
-        </div>
-
-        <StackRows stack={allStack} />
-
-        <p className="project__placeholder" role="note">
-          Repository and live demo links — placeholder (to be added).
+        <p className="project-entry__summary">{project.tagline}</p>
+        <p className="project-entry__tech">
+          <span className="project-entry__tech-label">Technologies:</span> {techLine}
         </p>
-      </div>
+      </header>
 
-      <div className="project__viz">
-        <p className="project__viz-title">Architecture</p>
-        <ArchitectureFlow steps={project.architecture} horizontal={isFlow} />
+      <dl className="project-entry__fields">
+        <div className="project-entry__field">
+          <dt>Focus</dt>
+          <dd>{project.focus}</dd>
+        </div>
+        <div className="project-entry__field">
+          <dt>Delivered</dt>
+          <dd>{project.delivered}</dd>
+        </div>
+        <div className="project-entry__field">
+          <dt>Repository</dt>
+          <dd>
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              {project.repoUrl.replace('https://github.com/', 'github.com/')}
+            </a>
+          </dd>
+        </div>
+      </dl>
+
+      <div className="project-entry__arch">
+        <h4 className="project-entry__arch-heading">Architecture</h4>
+        <ArchitectureDiagram steps={project.architecture} />
       </div>
     </article>
   );
@@ -104,14 +75,14 @@ export default function Projects() {
     <section id="projects" className="section" aria-labelledby="projects-heading">
       <div className="container container--wide">
         <div ref={revealRef} className="reveal">
-          <p className="section-label">04 / Selected Work</p>
+          <p className="section-label">03 / Selected Work</p>
           <h2 id="projects-heading" className="section-heading">
-            Things I&apos;ve been building.
+            Projects
           </h2>
 
           <div className="projects__stack">
             {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectEntry key={project.id} project={project} />
             ))}
           </div>
         </div>
