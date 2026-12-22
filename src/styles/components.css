@@ -1032,3 +1032,27 @@
     gap: 0.35rem;
   }
 }
+
+/* ——— Selective justified prose (descriptive copy only) ——— */
+.hero__lede,
+.about__body p,
+.project-entry__summary,
+.project-entry__field dd,
+.contact__lede,
+.experience__list li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-wrap: pretty;
+}
+
+@media (max-width: 540px) {
+  .hero__lede,
+  .about__body p,
+  .project-entry__summary,
+  .project-entry__field dd,
+  .contact__lede,
+  .experience__list li {
+    text-align: left;
+  }
+}
